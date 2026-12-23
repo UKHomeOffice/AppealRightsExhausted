@@ -65,7 +65,7 @@ GEM
       multi_json (~> 1.0)
       websocket-driver (>= 0.2.0)
     racc (1.8.1)
-    rack (1.6.4)
+    rack (2.2.26)
     rack-test (0.6.3)
       rack (>= 1.0)
     rspec (3.4.0)
@@ -123,6 +123,7 @@ DEPENDENCIES
   phantomjs
   phantomjs-binaries
   poltergeist
+  rack (>= 2.2.26, < 3)
   rspec
   selenium-webdriver (= 2.45.0)
   show_me_the_cookies
