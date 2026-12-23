@@ -26,7 +26,7 @@
     "test:e2e:report": "playwright show-report",
     "test:lint": "eslint . --config ./node_modules/eslint-config-hof/default.js",
     "build": "hof-build",
-    "postinstall": "npm run build"
+    "postinstall": "hof-build"
   },
   "author": "HomeOffice",
   "dependencies": {
