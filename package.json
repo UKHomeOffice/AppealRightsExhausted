@@ -9,7 +9,7 @@
     "url": "https://github.com/UKHomeOffice/AppealRightsExhausted/"
   },
   "engines": {
-    "node": ">=24.22.2 <25.0.0"
+    "node": ">=24.24.0 <25.0.0"
   },
   "scripts": {
     "start": "node server.js",
@@ -26,12 +26,12 @@
     "test:e2e:report": "playwright show-report",
     "test:lint": "eslint . --config ./node_modules/eslint-config-hof/default.js",
     "build": "hof-build",
-    "postinstall": "npm run build"
+    "postinstall": "hof-build"
   },
   "author": "HomeOffice",
   "dependencies": {
     "@cucumber/cucumber": "^13.0.0",
-    "hof": "~24.4.0",
+    "hof": "~24.7.2",
     "jquery": "^4.0.0",
     "lodash": "^4.18.1",
     "moment": "^2.30.1"
@@ -58,18 +58,6 @@
     "timeout": "6000"
   },
   "resolutions": {
-    "baseline-browser-mapping": "^2.11.0",
-    "brace-expansion": "^5.0.9",
-    "browserslist": "^4.28.7",
-    "js-yaml": "^4.3.2",
-    "morgan": "^1.12.0",
-    "nanoid": "^5.1.16",
-    "postcss": "^8.5.23",
-    "qs": "^6.16.0",
-    "serialize-javascript": "^7.0.5",
-    "uuid": "^13.0.1",
-    "source-map-js": "^1.2.2",
-    "body-parser": "^2.4.0",
-    "markdown-it": "^15.0.3"
+    "semver": "^7.8.6"
   }
 }
