@@ -99,10 +99,6 @@ clone_repos_step: &clone_repos_step
     - if [ "${CLONE_REPOS_PRUNE:-false}" = "true" ]; then find hof-services-config/* | grep -v $HOF_CONFIG | grep -v 'infrastructure' | xargs rm -rf; fi
     - rm -f "$CLONE_TOKEN_FILE"
 
-# acceptance_tests: &acceptance_tests
-#   pull: if-not-exists
-#   image: mcr.microsoft.com/playwright:v1.12.3-focal
-
 steps:
   - name: generate_github_app_token_for_clone
     <<: *github_app_token_step
@@ -324,67 +320,6 @@ steps:
       event: pull_request
     depends_on:
       - generate_github_app_token
-
-  # - name: build_acceptance
-  #   pull: if-not-exists
-  #   image: 340268328991.dkr.ecr.eu-west-2.amazonaws.com/acp/dind
-  #   commands:
-  #     # wait for docker service to be up before running docker build
-  #     - /usr/local/bin/wait
-  #     - docker build -f Dockerfile-acceptance -t acceptance-$${DRONE_COMMIT_SHA} .
-  #   when:
-  #     branch:
-  #       <<: *include_default_and_feature_branches
-  #     event: [push, pull_request]
-  #   depends_on:
-  #     - linting
-
-  # - name: test_acceptance
-  #   pull: if-not-exists
-  #   image: 340268328991.dkr.ecr.eu-west-2.amazonaws.com/acp/dind
-  #   commands:
-  #     # wait for docker service to be up before running docker build
-  #     - /usr/local/bin/wait
-  #     - docker run -d --name=redis-$${DRONE_COMMIT_SHA} redis
-  #     - docker run -d -e NODE_ENV=ci -e DISABLE_CSP=true --name=app-$${DRONE_COMMIT_SHA} --net=container:redis-$${DRONE_COMMIT_SHA} $${IMAGE_REPO}:$${DRONE_COMMIT_SHA}
-  #     - docker run --rm --net=container:app-$${DRONE_COMMIT_SHA} acceptance-$${DRONE_COMMIT_SHA}
-  #     - docker rm -vf "app-$${DRONE_COMMIT_SHA}" "redis-$${DRONE_COMMIT_SHA}"
-  #   when:
-  #     branch:
-  #       <<: *include_default_and_feature_branches
-  #     event: [push, pull_request]
-  #   depends_on:
-  #     - build_acceptance
-
-  # # TEST Deploy to Master UAT environment
-  # - name: TEST_deploy_to_uat
-  #   pull: if-not-exists
-  #   image: quay.io/ukhomeofficedigital/kd:v1.14.0
-  #   environment:
-  #     KUBE_SERVER:
-  #       from_secret: kube_server_dev
-  #     KUBE_TOKEN:
-  #       from_secret: kube_token_sas_dev
-  #   commands:
-  #     - bin/deploy.sh $${UAT_ENV}
-  #   when:
-  #     branch: master
-  #     event: pull_request
-  #
-  # # TEST Deploy to Master STG environment
-  # - name: TEST_deploy_to_stg
-  #   pull: if-not-exists
-  #   image: quay.io/ukhomeofficedigital/kd:v1.14.0
-  #   environment:
-  #     KUBE_SERVER:
-  #       from_secret: kube_server_stg
-  #     KUBE_TOKEN:
-  #       from_secret: kube_token_stg
-  #   commands:
-  #     - bin/deploy.sh $${STG_ENV}
-  #   when:
-  #     branch: master
-  #     event: pull_request
 
   # Deploy to Master UAT environment
   - name: deploy_to_uat

@@ -4,7 +4,6 @@ apps/*/translations/*
 node_modules/
 .env
 .vscode/*
-acceptance-test/temp-downloads/
 .idea/vcs.xml
 .idea/workspace.xml
 dump.rdb
