@@ -1,7 +1,0 @@
-FROM ruby:3.3
-
-COPY acceptance_tests /code
-WORKDIR /code
-RUN bundle install --deployment
-
-ENTRYPOINT "cucumber"
